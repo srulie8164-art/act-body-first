@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACT body first</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E4D47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ACT body">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Fraunces;font-weight:600 700;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/sans-400.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/sans-600.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/sans-700.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E7,#111b19);--card:light-dark(#fffdf8,#192724);--ink:light-dark(#1f2a27,#ece5d8);--mute:light-dark(#56635f,#a7b2ac);--green:light-dark(#1E4D47,#8fc4b8);--band:light-dark(#1E4D47,#0b2320);--clay:light-dark(#C2603A,#e8906b);--line:light-dark(#e2dacb,#2b3c38);--soft:light-dark(#e6eee8,#1c332e);--claysoft:light-dark(#f7e6dc,#33211a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+a{color:var(--green)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 18px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{min-height:100vh;min-height:100dvh;background:#1E4D47;color:#F6F1E7;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+#lock form{width:100%;max-width:380px;display:grid;gap:14px}
+#lock .mark{display:flex;align-items:flex-end;gap:4px;height:74px;width:96px;margin-bottom:6px}
+#lock .mark i{flex:1;background:#F6F1E7;border-radius:3px 3px 0 0;border-top:4px solid #d9cfbd}
+#lock .mark i:last-child{background:#C2603A;border-top-color:#9d4a2b}
+#lock h1{font-size:40px;color:#F6F1E7}
+#lock p{margin:0;opacity:.85}
+#lock label{font-weight:600;font-size:15px}
+#pw{width:100%;font-size:18px;padding:13px 14px;min-height:52px;border-radius:10px;border:0;background:#F6F1E7;color:#1E4D47}
+.rem{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400!important}
+.rem input{width:22px;height:22px;accent-color:#C2603A}
+#go{min-height:52px;border:0;border-radius:10px;background:#C2603A;color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+#go:disabled{opacity:.7}
+#err{color:#ffc9b3;font-weight:600;min-height:1.5em}
+</style>
+<section id="lock">
+  <form id="unlock" autocomplete="on">
+    <div class="mark" aria-hidden="true"><i style="height:30%"></i><i style="height:43%"></i><i style="height:56%"></i><i style="height:69%"></i><i style="height:82%"></i><i style="height:95%"></i></div>
+    <h1>ACT body first</h1>
+    <p>Private reference. Enter the passphrase to open it.</p>
+    <input type="text" name="username" value="act-body-first" autocomplete="username" hidden>
+    <label for="pw">Passphrase</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <label class="rem" for="rem"><input id="rem" type="checkbox" checked> Remember on this phone</label>
+    <button id="go" type="submit">Unlock</button>
+    <p id="err" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+<style>
+header{background:var(--band);color:#F6F1E7;padding-top:max(28px,calc(env(safe-area-inset-top) + 16px))!important}
+header .wrap{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){header .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
+header .by{font-size:14px;opacity:.8;margin:0 0 14px}
+header h1{font-size:clamp(36px,7vw,52px);color:#F6F1E7}
+header p.sub{margin:14px 0 0;max-width:46ch;opacity:.9}
+.nums{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0;padding:14px 0 0;border-top:1px solid #ffffff33;font-size:15px}
+.nums b{display:block;font:600 26px/1.1 Fraunces,Georgia,serif}
+.nums .hot b{color:#f0a07e}
+nav.scroll{display:flex;gap:8px;margin-top:20px;overflow-x:auto;padding-bottom:4px}
+nav.scroll a,nav.scroll button{flex:none;color:#F6F1E7;text-decoration:none;border:1px solid #ffffff55;background:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.stair{display:flex;align-items:flex-end;gap:5px;height:clamp(170px,30vh,250px)}
+.st{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-start;text-decoration:none;background:#F6F1E7;color:#1E4D47;border-top:7px solid #d9cfbd;border-radius:6px 6px 0 0;padding:8px 6px;height:calc(22% + var(--h)*13%);box-shadow:inset -6px 0 0 #e8dfcf}
+.st b{font:600 clamp(14px,2.6vw,18px)/1.1 Fraunces,Georgia,serif}
+.st small{font-size:13px;line-height:1.25;margin-top:4px;color:#46605a}
+.st:last-child{background:#C2603A;color:#fff;border-top-color:#9d4a2b;box-shadow:inset -6px 0 0 #b25533}
+.st:last-child small{color:#fbe3d8}
+.stcap{font-size:14px;opacity:.85;margin:10px 0 0}
+@media(max-width:560px){.st small{display:none}}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <p class="by" id="by"></p>
+      <h1>ACT techniques, rebuilt from the body up</h1>
+      <p class="sub">Every technique from your ACT books and handouts, reframed in Siegel's interpersonal neurobiology, tagged with the domain of integration it strengthens, and set out as session steps that start in the body.</p>
+      <div class="nums">
+        <span><b id="n-all"></b>techniques</span>
+        <span class="hot"><b id="n-Yes"></b>full body-first rebuilds</span>
+        <span><b id="n-Light"></b>with a body step added</span>
+        <span><b id="n-Keep"></b>already bottom-up</span>
+      </div>
+      <nav class="scroll" aria-label="Sections">
+        <a href="#find">Techniques</a><a href="#domains">Nine domains</a><a href="#ladder">The ladder</a><a href="#sources">Sources</a><button id="lockbtn" type="button">Lock</button>
+      </nav>
+    </div>
+    <div>
+      <div class="stair" role="img" aria-label="The body-first ladder: Settle, Sense, Name, Widen, Link, Act">
+        <a class="st" href="#ladder" style="--h:0"><b>Settle</b><small>window of tolerance</small></a>
+        <a class="st" href="#ladder" style="--h:1"><b>Sense</b><small>where in the body</small></a>
+        <a class="st" href="#ladder" style="--h:2"><b>Name</b><small>name it to tame it</small></a>
+        <a class="st" href="#ladder" style="--h:3"><b>Widen</b><small>the hub of the wheel</small></a>
+        <a class="st" href="#ladder" style="--h:4"><b>Link</b><small>story, values, me-we</small></a>
+        <a class="st" href="#ladder" style="--h:5"><b>Act</b><small>one small step</small></a>
+      </div>
+      <p class="stcap">Every set of session steps climbs this same ladder, starting with the body.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+#find .wrap{display:grid;gap:12px}
+.search input{width:100%;font-size:17px;padding:12px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.search input:focus{border-color:var(--green)}
+.lab{font-size:14px;color:var(--mute);margin:4px 0 -4px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;white-space:nowrap}
+.chip span{color:var(--mute);margin-left:4px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.8}
+.sels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sels label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+.sels select{font-size:16px;color:var(--ink);padding:10px 12px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.status{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:2px solid var(--ink);padding-top:10px;margin-top:6px}
+.status p{margin:0;font-weight:600}
+.status button{background:none;border:0;color:var(--clay);font-weight:700;min-height:44px;padding:0 4px;cursor:pointer}
+</style>
+<section id="find" class="band" style="padding-bottom:12px">
+  <div class="wrap">
+    <h2>Find a technique</h2>
+    <div class="search"><input id="q" type="search" placeholder="Search: quicksand, values, urge, shame…" aria-label="Search techniques" autocomplete="off"></div>
+    <p class="lab">ACT process</p>
+    <div class="chips" id="pchips"></div>
+    <p class="lab">Domain of integration</p>
+    <div class="chips" id="dchips"></div>
+    <div class="sels">
+      <label for="rw">Bottom-up rework
+        <select id="rw">
+          <option value="">Any</option>
+          <option value="Yes">Full body-first rebuild</option>
+          <option value="Light">Body step added</option>
+          <option value="Keep">Already bottom-up</option>
+        </select>
+      </label>
+      <label for="age">Show versions for
+        <select id="age">
+          <option value="all">All ages</option>
+          <option value="adults">Adults only</option>
+          <option value="kids">Children</option>
+          <option value="teens">Teens</option>
+          <option value="parents">Parents</option>
+        </select>
+      </label>
+    </div>
+    <div class="status"><p id="count" aria-live="polite"></p><button id="clear" type="button" hidden>Clear filters</button></div>
+  </div>
+</section>
+
+<style>
+#list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){#list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.card summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;position:relative;min-height:44px}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"";position:absolute;right:18px;top:22px;width:9px;height:9px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg)}
+.card[open] summary::after{transform:rotate(-135deg);top:26px}
+.nm{display:block;font:600 19px/1.2 Fraunces,Georgia,serif}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:14px;color:var(--mute)}
+.dom{color:var(--green);font-weight:700}
+.rw{border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600;border:1.5px solid var(--line)}
+.rw-Yes{background:var(--clay);border-color:var(--clay);color:#fff}
+.rw-Keep{border-color:var(--green);color:var(--green)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.body h4{font:700 14px/1.3 "Source Sans 3",sans-serif;color:var(--mute);margin:16px 0 4px}
+.body p{margin:0}
+.also{font-size:15px;color:var(--mute);margin-top:12px!important}
+.ipnb{background:var(--soft);border-radius:10px;padding:2px 14px 12px;margin-top:14px}
+.ipnb h4{color:var(--green)}
+.doms{font-size:15px;margin-top:8px!important}
+.body ol{margin:4px 0 0;padding-left:24px}
+.body li{margin:6px 0}
+.body li::marker{font-weight:700;color:var(--green)}
+.ages{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.v{border-left:4px solid var(--green);padding:2px 0 2px 12px}
+.v h4{margin-top:0}
+#list[data-age=adults] .ages{display:none}
+#list[data-age=kids] .v:not(.kids),#list[data-age=teens] .v:not(.teens),#list[data-age=parents] .v:not(.parents){display:none}
+.caution{background:var(--claysoft);border-radius:10px;padding:10px 14px;margin-top:14px!important;font-size:16px}
+.caution b{color:var(--clay)}
+.src{font-size:14px;color:var(--mute);margin-top:14px!important}
+.src code{font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--mute);padding:28px 0}
+.top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));background:var(--green);color:var(--bg);border-radius:99px;padding:0 18px;min-height:48px;display:flex;align-items:center;font-weight:700;text-decoration:none;box-shadow:0 4px 14px #0004}
+</style>
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <div id="list" data-age="all"></div>
+    <p class="empty" id="empty" hidden>Nothing matches. Try fewer words or clear a filter.</p>
+  </div>
+</section>
+<a class="top" id="top" href="#find" hidden>Filters</a>
+
+<style>
+#domains{background:var(--card);border-block:1px solid var(--line)}
+.drows{display:grid;gap:4px;margin-top:18px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;width:100%}
+@media(min-width:760px){.drow{grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,1.2fr);align-items:center}}
+.drow b{font:600 20px/1.2 Fraunces,Georgia,serif}
+.drow p{margin:0;font-size:15px;color:var(--mute)}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--bg)}
+.bar i{display:block;height:100%}
+.bar .m{background:var(--green)}.bar .a{background:light-dark(#9dbdb5,#3f6b62)}
+.btxt{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+</style>
+<section id="domains" class="band">
+  <div class="wrap">
+    <h2>Vertical and consciousness work carry the most techniques</h2>
+    <p class="lede">The nine domains of integration, with how many techniques work on each. Tap a domain to see its techniques.</p>
+    <div class="key"><span><i style="background:var(--green)"></i>Main domain</span><span><i style="background:light-dark(#9dbdb5,#3f6b62)"></i>Also integrates</span></div>
+    <div class="drows" id="drows"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;margin-top:18px}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.step .n{font:600 30px/1 Fraunces,Georgia,serif;color:var(--clay);grid-row:span 3}
+.step b{font:600 21px/1.2 Fraunces,Georgia,serif}
+.step p{margin:0}
+.step .t{font-size:15px;color:var(--mute)}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:22px;max-width:75ch}
+.note p{margin:0}
+</style>
+<section id="ladder" class="band">
+  <div class="wrap">
+    <h2>The session steps all climb one ladder</h2>
+    <p class="lede">Bottom-up here means two things: the body comes before words, and you let experience come in (sensing) before you build a story about it (constructing).</p>
+    <div class="steps" id="steps"></div>
+    <div class="note"><p><b>When a technique stays top-down.</b> Some techniques, such as values clarification, are word-based by nature. Those keep their structure and get one body step at the start, so the client is settled and sensing before the talking begins. Siegel's call to rethink training's bias toward top-down work is in WB2-0012.</p></div>
+  </div>
+</section>
+
+<style>
+#sources{background:var(--card);border-top:1px solid var(--line);padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 80px))}
+.slist{display:grid;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.slist{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px}}
+.srow{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.srow code{font:700 13px/1.6 ui-monospace,Menlo,monospace;color:var(--green)}
+.srow span{color:var(--mute)}
+.foot{margin-top:28px;font-size:15px;color:var(--mute)}
+.foot a{font-weight:600}
+</style>
+<section id="sources" class="band">
+  <div class="wrap">
+    <h2>Where each technique came from</h2>
+    <p class="lede">The codes on each card point to these files. All IPNB material comes only from your Siegel database; each card lists its entry IDs.</p>
+    <div class="slist" id="slist"></div>
+    <p class="foot">Two gaps: <i>ACT for Adolescents</i> could only be read through page 80, and the <i>ACT With Love</i> book is a scanned PDF, so its handouts were used instead. <span id="sheet"></span></p>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RW = {Yes:'Full rebuild', Light:'Body step added', Keep:'Already bottom-up'};
+const KEY = 'actKey', AGE = 'actAge';
+const st = {q:'', p:'', d:'', r:''};
+let rows = [], nodes = [], built = false, blob = null;
+
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64e = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+
+async function getBlob() {
+  if (blob) return blob;
+  const r = await fetch('data.json', {cache: 'no-cache'});
+  if (!r.ok) throw new Error('load');
+  blob = await r.json();
+  return blob;
+}
+async function keyFromPass(pass, b) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64d(b.salt), iterations: b.iter, hash: 'SHA-256'},
+    base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+}
+async function open(key, b) {
+  const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(b.iv)}, key, b64d(b.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+const chip = (v, label, n) => `<button type="button" class="chip" data-v="${E(v)}" aria-pressed="false">${E(label)}<span>${n}</span></button>`;
+const split = s => String(s || '').split(';').map(x => x.trim()).filter(Boolean);
+
+function card(r) {
+  const steps = String(r.steps).split('\n').map(s => s.trim()).filter(Boolean)
+    .map(s => `<li>${E(s.replace(/^\d+\)\s*/, ''))}</li>`).join('');
+  const ages = [['kids','Children',r.kids],['teens','Teens',r.teens],['parents','Parents',r.parents]]
+    .filter(a => a[2]).map(([k,l,t]) => `<div class="v ${k}"><h4>${l}</h4><p>${E(t)}</p></div>`).join('');
+  return `<details class="card" id="${E(r.id.toLowerCase())}">
+<summary><span class="nm">${E(r.name)}</span><span class="meta"><span>${E(r.id)}</span><span>${E(r.process)}</span><span class="dom">${E(r.primary)}</span><span class="rw rw-${E(r.rk)}">${E(RW[r.rk] || r.rk)}</span></span></summary>
+<div class="body">
+${r.includes ? `<p class="also">Also covers: ${E(r.includes)}</p>` : ''}
+<h4>What it is in ACT</h4><p>${E(r.act)}</p>
+<div class="ipnb"><h4>IPNB reframe</h4><p>${E(r.reframe)}</p><p class="doms">Main domain: <b>${E(r.primary)}</b>${r.sec.length ? ' · also ' + E(r.sec.join(', ')) : ''}</p></div>
+<h4>Session steps, body first</h4><ol>${steps}</ol>
+${ages ? `<div class="ages">${ages}</div>` : ''}
+${r.caution ? `<p class="caution"><b>Caution.</b> ${E(r.caution)}</p>` : ''}
+<p class="src">Originally ${E(String(r.direction).toLowerCase())}. Found in ${E(r.sources)}.<br>Siegel refs: <code>${E(r.refs)}</code></p>
+</div></details>`;
+}
+
+function apply() {
+  const terms = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = rows.filter(r =>
+    (!st.p || r.process === st.p) &&
+    (!st.d || r.primary === st.d || r.sec.includes(st.d)) &&
+    (!st.r || r.rk === st.r) &&
+    terms.every(t => r.text.includes(t)));
+  if (st.d) shown.sort((a, b) => (a.primary !== st.d) - (b.primary !== st.d) || a.i - b.i);
+  const on = new Set(shown.map(r => r.i));
+  nodes.forEach((n, i) => { n.hidden = !on.has(i); });
+  const list = $('#list');
+  shown.forEach(r => list.appendChild(nodes[r.i]));
+  let msg = `${shown.length} of ${rows.length} techniques`;
+  if (st.d) { const m = shown.filter(r => r.primary === st.d).length; msg += ` · ${m} with ${st.d} as main domain, listed first`; }
+  $('#count').textContent = msg;
+  $('#empty').hidden = shown.length > 0;
+  $('#clear').hidden = !(st.q || st.p || st.d || st.r);
+  for (const b of document.querySelectorAll('#pchips .chip')) b.setAttribute('aria-pressed', b.dataset.v === st.p);
+  for (const b of document.querySelectorAll('#dchips .chip')) b.setAttribute('aria-pressed', b.dataset.v === st.d);
+}
+
+function setAge(v) {
+  $('#age').value = v; $('#list').dataset.age = v; store.set(AGE, v);
+}
+
+function build(D) {
+  const F = D.fields;
+  rows = D.rows.map((a, i) => {
+    const r = Object.fromEntries(F.map((f, j) => [f, a[j]]));
+    r.i = i; r.sec = split(r.secondary); r.rk = String(r.rework).split(':')[0].trim();
+    r.text = [r.id, r.name, r.process, r.includes, r.act, r.reframe, r.primary, r.secondary, r.steps, r.kids, r.teens, r.parents, r.caution, r.sources].join(' ').toLowerCase();
+    return r;
+  });
+  const domNames = D.domains.map(d => d[0]);
+  const pc = {}, main = {}, also = {}, rk = {};
+  rows.forEach(r => {
+    pc[r.process] = (pc[r.process] || 0) + 1; main[r.primary] = (main[r.primary] || 0) + 1;
+    rk[r.rk] = (rk[r.rk] || 0) + 1; r.sec.forEach(s => { also[s] = (also[s] || 0) + 1; });
+  });
+  const touch = d => (main[d] || 0) + (also[d] || 0);
+
+  $('#by').textContent = D.by || '';
+  $('#n-all').textContent = rows.length;
+  for (const k of ['Yes', 'Light', 'Keep']) $('#n-' + k).textContent = rk[k] || 0;
+
+  $('#pchips').innerHTML = chip('', 'All', rows.length) + D.groups.map(([, n]) => chip(n, n, pc[n] || 0)).join('');
+  $('#dchips').innerHTML = chip('', 'All', rows.length) + domNames.map(d => chip(d, d, touch(d))).join('');
+  $('#list').innerHTML = rows.map(card).join('');
+  nodes = [...document.querySelectorAll('#list > .card')];
+
+  const max = Math.max(...domNames.map(touch));
+  $('#drows').innerHTML = D.domains.map(([d, desc, refs]) => `<button type="button" class="drow" data-d="${E(d)}">
+<b>${E(d)}</b><p>${E(desc)}</p>
+<span><span class="bar" aria-hidden="true"><i class="m" style="width:${(main[d] || 0) / max * 100}%"></i><i class="a" style="width:${(also[d] || 0) / max * 100}%"></i></span>
+<span class="btxt">${main[d] || 0} main · ${also[d] || 0} also · Siegel ${E(refs)}</span></span></button>`).join('');
+
+  $('#steps').innerHTML = D.ladder.map(([s, what, dom, tools, refs]) => {
+    const [n, name] = String(s).split('. ');
+    return `<div class="step"><span class="n">${E(n)}</span><b>${E(name)}</b><p>${E(what)}</p><p class="t">${E(dom)} · ${E(tools)} · ${E(refs)}</p></div>`;
+  }).join('');
+
+  $('#slist').innerHTML = D.sources.map(([c, name, where, link]) => `<div class="srow"><code>${E(c)}</code><div>${link ? `<a href="${E(link)}">${E(name)}</a>` : E(name)} <span>· ${E(where)}</span></div></div>`).join('');
+  $('#sheet').innerHTML = D.sheet ? `The full table is also in the <a href="${E(D.sheet)}">master Google Sheet</a>.` : '';
+
+  const a = store.get(AGE);
+  setAge(['all','adults','kids','teens','parents'].includes(a) ? a : 'all');
+  apply();
+  built = true;
+}
+
+function show(D) {
+  if (!built) build(D);
+  $('#lock').hidden = true;
+  $('#app').hidden = false;
+  const h = location.hash.slice(1).toLowerCase();
+  const t = h && document.getElementById(h);
+  if (t && t.classList.contains('card')) { t.open = true; t.scrollIntoView(); }
+}
+
+function lock() {
+  store.del(KEY);
+  location.reload();
+}
+
+$('#q').addEventListener('input', e => { st.q = e.target.value; apply(); });
+$('#pchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.p = b.dataset.v; apply(); });
+$('#dchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.d = b.dataset.v; apply(); });
+$('#rw').addEventListener('change', e => { st.r = e.target.value; apply(); });
+$('#age').addEventListener('change', e => setAge(e.target.value));
+$('#clear').addEventListener('click', () => { st.q = st.p = st.d = st.r = ''; $('#q').value = ''; $('#rw').value = ''; apply(); });
+$('#drows').addEventListener('click', e => {
+  const b = e.target.closest('.drow'); if (!b) return;
+  st.d = b.dataset.d; apply();
+  $('#find').scrollIntoView({behavior: 'smooth'});
+});
+$('#lockbtn').addEventListener('click', lock);
+
+const topBtn = $('#top');
+const io = new IntersectionObserver(es => { for (const e of es) topBtn.hidden = e.isIntersecting || e.boundingClientRect.top > 0; });
+io.observe($('#find'));
+
+$('#unlock').addEventListener('submit', async e => {
+  e.preventDefault();
+  const go = $('#go'), err = $('#err');
+  err.textContent = ''; go.disabled = true; go.textContent = 'Unlocking…';
+  try {
+    const b = await getBlob();
+    const key = await keyFromPass($('#pw').value.trim(), b);
+    let D;
+    try { D = await open(key, b); } catch (x) { throw new Error('pass'); }
+    if ($('#rem').checked) store.set(KEY, b64e(await crypto.subtle.exportKey('raw', key)));
+    $('#pw').value = '';
+    show(D);
+  } catch (x) {
+    err.textContent = x.message === 'pass' ? 'That passphrase didn’t work. Check the spelling and dashes.' : 'Couldn’t load the techniques. Connect to the internet once, then try again.';
+  } finally {
+    go.disabled = false; go.textContent = 'Unlock';
+  }
+});
+
+(async () => {
+  const saved = store.get(KEY);
+  if (!saved) { $('#pw').focus(); return; }
+  try {
+    const b = await getBlob();
+    const key = await crypto.subtle.importKey('raw', b64d(saved), {name: 'AES-GCM'}, false, ['decrypt']);
+    show(await open(key, b));
+  } catch (x) {
+    store.del(KEY);
+  }
+})();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
